@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokemon List</title>
+    <style>
+      .container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .card {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>Pokemon List</h1>
+      <p class="quote"></p>
+      <div class="container"></div>
+      <button>Click me</button>
+      <input type="text">
+    </div>
+
+    <script>
+      const URL = "https://pokeapi.co/api/v2/pokemon/?limit=11";
+      const btn = document.querySelector("button");
+      let container = document.querySelector(".container");
+      const inp = document.querySelector("input");
+
+      btn.addEventListener("click", async function () {
+        container.innerHTML = "";
+
+        const promise = await fetch(URL);
+        const data = await promise.json();
+
+        for (let i = 0; i < data.results.length; i++) {
+          let newUrl = `https://pokeapi.co/api/v2/pokemon/${data.results[i].name}`;
+          const newPromise = await fetch(newUrl);
+          const newData = await newPromise.json();
+          console.log(newData);
+
+          let div = document.createElement("div");
+          div.className = "card";
+          div.innerHTML = `
+              <h3>${newData.name.toUpperCase()}</h3>
+              <img src='${newData.sprites.front_default}' alt='${newData.name}'>
+              <p>${newData.weight}</p>
+              <p>${newData.height}</p>
+            `;
+          container.appendChild(div);
+        }
+      });
+    </script>
+  </body>
+</html>

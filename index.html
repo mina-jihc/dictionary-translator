@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dictionary App</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: #ffffff;
+        font-family: "Georgia", serif; /* Serif стилі үшін */
+        color: #2d2d2d;
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+
+      .main-container {
+        max-width: 736px;
+        width: 100%;
+      }
+
+      /* Навигация */
+      .nav-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .font-selector {
+        font-weight: bold;
+        cursor: pointer;
+        border-right: 1px solid #e9e9e9;
+        padding-right: 20px;
+      }
+
+      .theme-toggle {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .toggle-bar {
+        width: 40px;
+        height: 20px;
+        background-color: #757575;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      /* Іздеу жолағы */
+      .search-section {
+        position: relative;
+        margin-bottom: 40px;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 20px;
+        background-color: #f4f4f4;
+        border: none;
+        border-radius: 16px;
+        font-size: 18px;
+        font-weight: bold;
+        outline: none;
+      }
+
+      .search-icon {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #a445ed;
+        font-size: 20px;
+      }
+
+      /* Сөз тақырыбы */
+      .word-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        font-size: 64px;
+        margin-bottom: 8px;
+      }
+
+      .phonetic {
+        color: #a445ed;
+        font-size: 24px;
+      }
+
+      .play-btn {
+        width: 75px;
+        height: 75px;
+        background-color: #e9d0fa;
+        border: none;
+        border-radius: 50%;
+        color: #a445ed;
+        font-size: 24px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .play-btn:hover {
+        background-color: #a445ed;
+        color: #ffffff;
+      }
+
+      /* Бөлімдер (Noun/Verb) */
+      .part-of-speech {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+
+      .part-of-speech span {
+        font-style: italic;
+        font-weight: bold;
+        font-size: 24px;
+      }
+
+      .part-of-speech hr {
+        flex-grow: 1;
+        border: none;
+        border-top: 1px solid #e9e9e9;
+      }
+
+      .meaning-title {
+        color: #757575;
+        font-size: 20px;
+        margin-bottom: 25px;
+      }
+
+      .meaning-list {
+        list-style: none;
+        margin-left: 20px;
+        margin-bottom: 30px;
+      }
+
+      .meaning-list li {
+        position: relative;
+        margin-bottom: 13px;
+        line-height: 24px;
+        padding-left: 20px;
+      }
+
+      .meaning-list li::before {
+        content: "•";
+        color: #a445ed;
+        position: absolute;
+        left: -10px;
+        font-weight: bold;
+      }
+
+      .synonyms {
+        margin-bottom: 40px;
+      }
+
+      .synonyms span:first-child {
+        color: #757575;
+        font-size: 20px;
+        margin-right: 20px;
+      }
+
+      .synonym-word {
+        color: #a445ed;
+        font-weight: bold;
+        font-size: 20px;
+      }
+
+      .example {
+        color: #757575;
+        margin-top: 10px;
+        padding-left: 20px;
+      }
+
+      .footer-divider {
+        border: none;
+        border-top: 1px solid #e9e9e9;
+        margin-bottom: 20px;
+      }
+
+      .source {
+        font-size: 14px;
+        color: #757575;
+      }
+
+      .source a {
+        color: #2d2d2d;
+        margin-left: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <header class="nav-header">
+        <h1>※</h1>
+        <div class="nav-right">
+          <span class="font-selector">Serif ▾</span>
+          <div class="theme-toggle">
+            <div class="toggle-bar"></div>
+            <span class="moon-icon">🌙</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="search-section">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search for any word..."
+        />
+        <span class="search-icon">🔍</span>
+      </div>
+
+      <div class="container" style="display: flex; flex-direction: column; gap: 20px;">
+        <!-- <div class="word-header">
+        <div class="word-text">
+          <h1>keyboard</h1>
+          <p class="phonetic">/ˈkiːbɔːd/</p>
+        </div>
+        <button class="play-btn">▶</button>
+      </div>
+
+      <section class="meaning-section">
+        <div class="part-of-speech">
+          <span>noun</span>
+          <hr />
+        </div>
+        <h3 class="meaning-title">Meaning</h3>
+        <ul class="meaning-list">
+          <li>
+            (etc.) A set of keys used to operate a typewriter, computer etc.
+          </li>
+          <li>
+            A component of many instruments including the piano, organ, and
+            harpsichord consisting of usually black and white keys that cause
+            different tones to be produced when struck.
+          </li>
+          <li>
+            A device with keys of a musical keyboard, used to control electronic
+            sound-producing devices which may be built into or separate from the
+            keyboard device.
+          </li>
+        </ul>
+        <div class="synonyms">
+          <span>Synonyms</span>
+          <span class="synonym-word">electronic keyboard</span>
+        </div>
+      </section>
+
+      <section class="meaning-section">
+        <div class="part-of-speech">
+          <span>verb</span>
+          <hr />
+        </div>
+        <h3 class="meaning-title">Meaning</h3>
+        <ul class="meaning-list">
+          <li>To type on a computer keyboard.</li>
+          <p class="example">
+            "Keyboarding is the part of this job I hate the most."
+          </p>
+        </ul>
+      </section> -->
+      </div>
+    </div>
+    <script>
+      // https://api.dictionaryapi.dev/api/v2/entries/en/" + word
+      // https://api.mymemory.translated.net/get?langpair=en|kk&q=" + word
+
+let search = document.querySelector(".search-input");
+const btn = document.querySelector(".search-icon");
+let container = document.querySelector(".container");
+
+btn.addEventListener("click", async function () {
+    let word = search.value;
+    container.innerHTML = "Loading...";
+
+    let promise = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + word);
+    let data = await promise.json();
+
+    let promisee = await fetch("https://api.mymemory.translated.net/get?langpair=en|kk&q=" + word);
+    let dataa = await promisee.json();
+
+    let info = data[0];
+    let translation = dataa.responseData.translatedText;
+
+    container.innerHTML = 
+        `<div style = "display: flex; align-items: center; gap: 400px">
+        <h1>${info.word}</h1>
+        <button onclick="new Audio('${info.phonetics.find(p => p.audio).audio}').play()" style="background-color: #a445ed; border-radius: 50px; width: 40px; height: 40px">▶</button>
+        </div>
+        <h2 style="color: purple">${translation}</h2>
+        <p>${info.phonetic}</p>
+        <hr>
+        <p><b>${info.meanings[0].partOfSpeech}</b></p>
+        <ul>
+            <li>${info.meanings[0].definitions[0].definition}</li>
+        </ul>`
+});
+    </script>
+  </body>
+</html>
